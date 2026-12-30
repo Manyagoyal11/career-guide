@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: career-guide-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: MONGODB_URI
+        sync: false # Render asks for the value
+      - key: GEMINI_API_KEY
+        sync: false

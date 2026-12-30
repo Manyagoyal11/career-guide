@@ -1,0 +1,19 @@
+{
+  "name": "career-guide",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -k -n server,client -c yellow,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "dev:local": "concurrently -k -n server,client -c yellow,magenta \"npm run dev:local --prefix server\" \"npm run dev --prefix client\"",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix client",
+    "seed:demo": "npm run seed:demo --prefix server",
+    "check:links": "npm run check:links --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
